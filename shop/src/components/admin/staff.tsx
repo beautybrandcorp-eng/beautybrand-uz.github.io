@@ -8,7 +8,17 @@ import { rest } from "@/lib/supabase";
  * Имя попадает в базу само (триггеры в supabase/admin.sql) — подделать его из браузера нельзя.
  * Чтобы добавить сотрудницу: строка здесь + аккаунт в Supabase + запись в таблице admins (см. admin.sql).
  */
-export type Staff = { name: string; login: string; role: string; color: string };
+export type Staff = {
+  name: string;
+  login: string;
+  role: string;
+  color: string;
+  /** портрет в public/brand/staff: ИМЯ.webp — по пояс без фона, ИМЯ-face.webp — квадрат для кружка */
+  photo?: string;
+};
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const staffPhoto = (s: Staff, face = false) => (s.photo ? `${BASE}/brand/staff/${s.photo}${face ? "-face" : ""}.webp` : undefined);
 
 export const STAFF: Staff[] = [
   { name: "Сабина", login: "sabina@beautybrand.uz", role: "Сотрудница", color: "#c9a468" },
@@ -16,7 +26,7 @@ export const STAFF: Staff[] = [
   { name: "Мадина", login: "madina@beautybrand.uz", role: "Сотрудница", color: "#8fb8c9" },
   { name: "Дильнара", login: "dilnara@beautybrand.uz", role: "Сотрудница", color: "#a9b98a" },
   { name: "Арина", login: "arina@beautybrand.uz", role: "Сотрудница", color: "#b79ac8" },
-  { name: "Королева", login: "koroleva@beautybrand.uz", role: "Администратор", color: "#d9a58c" },
+  { name: "Королева", login: "koroleva@beautybrand.uz", role: "Администратор", color: "#d9a58c", photo: "koroleva" },
 ];
 
 /** Администратор ставит сотрудницам новые пароли. Назначить: role «Администратор» здесь и is_owner в базе (строка в supabase/staff.sql) */
@@ -40,6 +50,12 @@ export async function myName(token: string): Promise<string | null> {
 
 export function Avatar({ name, size = 20 }: { name: string; size?: number }) {
   const s = staffByName(name);
+  // в мелких значках лицо не разглядеть, там остаётся буква
+  if (s?.photo && size >= 28)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- маленький готовый файл
+      <img src={staffPhoto(s, true)} alt="" width={size} height={size} className="a-face shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
+    );
   return (
     <span
       aria-hidden
