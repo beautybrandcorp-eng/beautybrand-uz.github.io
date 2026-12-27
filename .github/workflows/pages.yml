@@ -60,7 +60,7 @@ jobs:
           HTML
       # свой домен: ветка gh-pages каждый раз пишется заново, без файла CNAME GitHub отвяжет домен
       - name: Custom domain
-        if: github.repository == 'beautybrand-uz/beautybrand-uz.github.io'
+        if: github.repository == 'beautybrandcorp-eng/beautybrand-uz.github.io'
         run: echo "beautybrand.uz" > out/CNAME
       # публикация веткой gh-pages (Pages → Deploy from a branch → gh-pages)
       - name: Publish to gh-pages
