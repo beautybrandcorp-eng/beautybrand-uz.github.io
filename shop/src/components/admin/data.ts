@@ -271,7 +271,7 @@ export function liveApi(email: string): Api {
 
 const NAMES = ["Дилфуза", "Азиза", "Камила", "Шахзода", "Нигора", "Тимур", "Мадина", "Жасур", "Лола", "Рустам", "Севинч", "Бехруз"];
 const STREETS = ["Чиланзар, 9 квартал", "Юнусабад, 4", "Мирзо-Улугбек, улица Буюк Ипак Йули", "Яккасарай, улица Шота Руставели", "Сергели, 7", "Шайхантахур, улица Навои"];
-const STAFF_NAMES = ["Малика", "Дилноза", "Дилноза", "Севара"];
+const STAFF_NAMES = ["Сабина", "Робия", "Робия", "Мадина", "Дильнара", "Арина"];
 
 function rnd(seed: number) {
   let s = seed;
@@ -347,8 +347,8 @@ function demoData(now: number) {
   for (const h of [0.4, 1.6]) push(new Date(now - h * 3600_000), [line(), line()], "new");
   orders.sort((x, y) => y.created_at.localeCompare(x.created_at));
   const done = orders.filter((o) => o.status === "done");
-  if (done[3]) Object.assign(done[3], { after_sale: "exchange", after_sale_note: "Пример: поменяли оттенок", after_sale_at: new Date(now - 3 * 3600_000).toISOString(), after_sale_by: "Дилноза" });
-  if (done[9]) Object.assign(done[9], { after_sale: "refund", after_sale_note: "Пример: вернули деньги", after_sale_at: new Date(now - 30 * 3600_000).toISOString(), after_sale_by: "Малика" });
+  if (done[3]) Object.assign(done[3], { after_sale: "exchange", after_sale_note: "Пример: поменяли оттенок", after_sale_at: new Date(now - 3 * 3600_000).toISOString(), after_sale_by: "Робия" });
+  if (done[9]) Object.assign(done[9], { after_sale: "refund", after_sale_note: "Пример: вернули деньги", after_sale_at: new Date(now - 30 * 3600_000).toISOString(), after_sale_by: "Сабина" });
 
   const events: Event[] = [];
   for (let k = 0; k < 3400; k++) {
@@ -365,7 +365,7 @@ function demoData(now: number) {
   const reviews: Review[] = [
     { id: "d1", created_at: ago(2), product: "dior-glow-stick-012-rosewood", name: "Пример", rating: 5, text: "Пример отзыва: оттенок очень натуральный, держится весь день.", lang: "ru", status: "pending" },
     { id: "d2", created_at: ago(9), product: "bobbi-brown-extra-plump-lip-serum", name: "Пример", rating: 4, text: "Пример отзыва: губы мягкие, оттенок нежный.", lang: "ru", status: "pending" },
-    { id: "d3", created_at: ago(40), product: "kerastase-genesis-cure", name: "Namuna", rating: 5, text: "Namuna sharh: sochim kamroq to‘kilyapti.", lang: "uz", status: "approved", moderated_by: "Севара" },
+    { id: "d3", created_at: ago(40), product: "kerastase-genesis-cure", name: "Namuna", rating: 5, text: "Namuna sharh: sochim kamroq to‘kilyapti.", lang: "uz", status: "approved", moderated_by: "Мадина" },
   ];
   return { orders, events, reviews };
 }

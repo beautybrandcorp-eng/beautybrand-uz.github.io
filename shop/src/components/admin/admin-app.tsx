@@ -248,6 +248,7 @@ function Login({ onDone, demo }: { onDone: (s: Session, name: string) => void; d
 function Forgot({ who, state, busy, error, onAsk, onBack }: { who: Staff; state: "ask" | "sent"; busy: boolean; error: string; onAsk: () => void; onBack: () => void }) {
   const isOwner = who.name === OWNER?.name;
   const owner = OWNER?.name ?? "Администратор";
+  const named = OWNER ? `, ${OWNER.name}` : "";
   return (
     <div className="mt-6 space-y-4 text-sm leading-relaxed" aria-live="polite">
       <h2 className="font-display text-lg">Забыли пароль?</h2>
@@ -261,7 +262,7 @@ function Forgot({ who, state, busy, error, onAsk, onBack }: { who: Staff; state:
         </p>
       ) : (
         <p className="text-[var(--a-muted)]">
-          Письма на логин не приходят, поэтому новый пароль ставит администратор, {owner}. Отправьте просьбу: она увидит её в админке и передаст вам новый
+          Письма на логин не приходят, поэтому новый пароль ставит администратор{named}. Отправьте просьбу: она увидит её в админке и передаст вам новый
           пароль лично.
         </p>
       )}

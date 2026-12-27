@@ -11,12 +11,14 @@ import { rest } from "@/lib/supabase";
 export type Staff = { name: string; login: string; role: string; color: string };
 
 export const STAFF: Staff[] = [
-  { name: "Малика", login: "malika@beautybrand.uz", role: "Администратор", color: "#c9a468" },
-  { name: "Дилноза", login: "dilnoza@beautybrand.uz", role: "Менеджер заказов", color: "#c9828f" },
-  { name: "Севара", login: "sevara@beautybrand.uz", role: "Контент и товары", color: "#8fb8c9" },
+  { name: "Сабина", login: "sabina@beautybrand.uz", role: "Сотрудница", color: "#c9a468" },
+  { name: "Робия", login: "robiya@beautybrand.uz", role: "Сотрудница", color: "#c9828f" },
+  { name: "Мадина", login: "madina@beautybrand.uz", role: "Сотрудница", color: "#8fb8c9" },
+  { name: "Дильнара", login: "dilnara@beautybrand.uz", role: "Сотрудница", color: "#a9b98a" },
+  { name: "Арина", login: "arina@beautybrand.uz", role: "Сотрудница", color: "#b79ac8" },
 ];
 
-/** Администратор: ставит сотрудницам новые пароли */
+/** Администратор ставит сотрудницам новые пароли. Назначить: role «Администратор» здесь и is_owner в базе (строка в supabase/staff.sql) */
 export const OWNER = STAFF.find((s) => s.role === "Администратор");
 
 export const staffByName = (name?: string | null) => STAFF.find((s) => s.name === name);

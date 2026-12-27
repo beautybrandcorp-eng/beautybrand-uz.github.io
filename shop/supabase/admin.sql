@@ -5,7 +5,7 @@
 --   1. Supabase → Authentication → Users → Add user → Create new user (почта + пароль, «Auto Confirm User»).
 --   2. Выполнить в SQL Editor (почта и имя — как в shop/src/components/admin/staff.tsx):
 --        insert into public.admins (user_id, name)
---        select id, 'Малика' from auth.users where email = 'malika@beautybrand.uz';
+--        select id, 'Сабина' from auth.users where email = 'sabina@beautybrand.uz';
 --   3. Сотрудница открывает /admin, выбирает себя и входит своей почтой и паролем.
 --   Имя сотрудницы ставится в базу автоматически (триггеры ниже): кто изменил заказ, проверил отзыв,
 --   добавил или отредактировал товар, оформил обмен или возврат.

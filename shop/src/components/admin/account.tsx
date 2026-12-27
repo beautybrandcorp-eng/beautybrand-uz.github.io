@@ -19,8 +19,8 @@ function makePassword() {
   return `${s.slice(0, 5)}-${s.slice(5)}`;
 }
 
-/** родительный падеж для «пароль для …»: Малика → Малики, Дилноза → Дилнозы */
-const forName = (name: string) => (/[кгхжшчщ]а$/.test(name) ? `${name.slice(0, -1)}и` : name.endsWith("а") ? `${name.slice(0, -1)}ы` : name);
+/** родительный падеж для «пароль для …»: Анжелика → Анжелики, Сабина → Сабины, Робия → Робии */
+const forName = (name: string) => (/([кгхжшчщ]а|я)$/.test(name) ? `${name.slice(0, -1)}и` : name.endsWith("а") ? `${name.slice(0, -1)}ы` : name);
 
 export function Account({ api, owner, requests, onRequests }: { api: Api; owner: boolean; requests: PasswordRequest[]; onRequests: (r: PasswordRequest[]) => void }) {
   return (

@@ -185,7 +185,7 @@ create trigger site_settings_stamp before insert or update on public.site_settin
 -- администратор (is_owner) видит просьбу и ставит новый. Писем нет: на логины @beautybrand.uz почта не приходит.
 create extension if not exists pgcrypto with schema extensions;
 alter table public.admins add column if not exists is_owner boolean not null default false;
-update public.admins set is_owner = true where name = 'Малика';
+-- кто администратор — отдельной строкой, она готова в staff.sql
 
 create or replace function public.am_owner() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -239,7 +239,7 @@ revoke execute on function public.set_staff_password(text, text) from public, an
 grant execute on function public.set_staff_password(text, text) to authenticated;
 
 -- Администратор сама забыла пароль: выполните здесь одну строку со своим новым паролем (не короче 8 знаков):
---   update auth.users set encrypted_password = extensions.crypt('НОВЫЙ-ПАРОЛЬ', extensions.gen_salt('bf', 10)) where email = 'malika@beautybrand.uz';
+--   update auth.users set encrypted_password = extensions.crypt('НОВЫЙ-ПАРОЛЬ', extensions.gen_salt('bf', 10)) where email = 'ЛОГИН@beautybrand.uz';
 
 -- API сразу видит новые таблицы и колонки
 notify pgrst, 'reload schema';
