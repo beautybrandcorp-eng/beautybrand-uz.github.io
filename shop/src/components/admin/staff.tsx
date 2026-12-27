@@ -16,6 +16,7 @@ export const STAFF: Staff[] = [
   { name: "Мадина", login: "madina@beautybrand.uz", role: "Сотрудница", color: "#8fb8c9" },
   { name: "Дильнара", login: "dilnara@beautybrand.uz", role: "Сотрудница", color: "#a9b98a" },
   { name: "Арина", login: "arina@beautybrand.uz", role: "Сотрудница", color: "#b79ac8" },
+  { name: "Королева", login: "koroleva@beautybrand.uz", role: "Администратор", color: "#d9a58c" },
 ];
 
 /** Администратор ставит сотрудницам новые пароли. Назначить: role «Администратор» здесь и is_owner в базе (строка в supabase/staff.sql) */
