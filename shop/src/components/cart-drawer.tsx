@@ -43,7 +43,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
 
   // Escape закрывает, фокус уходит в панель, прокрутка страницы блокируется
   useEffect(() => {
-    if (!open) return;
+    if (!open || receipt) return; // поверх корзины открыт чек: Escape закрывает только его
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -53,7 +53,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [open, setOpen]);
+  }, [open, setOpen, receipt]);
 
   useEffect(() => {
     if (!open) setSent(false);
@@ -90,10 +90,15 @@ export function CartDrawer({ lang }: { lang: Locale }) {
       .join("\n");
   }
 
+  /** Поле исправляют: подсказка об ошибке больше не нужна */
+  const fixed = (key: string) => setErrors((e) => (e[key] ? { ...e, [key]: "" } : e));
+
   function validate() {
     const e: Record<string, string> = {};
     if (!name.trim()) e.name = t.cart.errName;
-    if (phone.replace(/\D/g, "").length < 9) e.phone = t.cart.errPhone;
+    // узбекский номер с кодом — 12 цифр, без кода — 9
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < (digits.startsWith("998") ? 12 : 9)) e.phone = t.cart.errPhone;
     if (method === "delivery" && !address.trim()) e.address = t.cart.errAddress;
     setErrors(e);
     // кнопка закреплена внизу, поле может быть за краем: показываем первое незаполненное
@@ -312,7 +317,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
                 <p className="font-display text-xl">{t.cart.form}</p>
                 <div className="grid gap-4 sm:grid-cols-2 sm:gap-3">
                   <Field label={t.cart.name} error={errors.name} id="c-name">
-                    <input id="c-name" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name} />
+                    <input id="c-name" className="field" autoComplete="name" value={name} onChange={(e) => (setName(e.target.value), fixed("name"))} aria-invalid={!!errors.name} />
                   </Field>
                   <Field label={t.cart.phone} error={errors.phone} id="c-phone">
                     <input
@@ -323,7 +328,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
                       autoComplete="tel"
                       placeholder={t.cart.phoneHint}
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => (setPhone(e.target.value), fixed("phone"))}
                       aria-invalid={!!errors.phone}
                     />
                   </Field>
@@ -362,7 +367,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
                           className="field"
                           autoComplete="street-address"
                           value={address}
-                          onChange={(e) => setAddress(e.target.value)}
+                          onChange={(e) => (setAddress(e.target.value), fixed("address"))}
                           aria-invalid={!!errors.address}
                         />
                       </Field>

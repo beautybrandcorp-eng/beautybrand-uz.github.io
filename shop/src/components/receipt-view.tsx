@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { RECEIPT_T, receiptItems, receiptWhere } from "./order-receipt";
 import { getDict, type Locale } from "@/lib/i18n";
 import { decodeReceipt, loadReceipts, receiptDate, receiptUrl, type ReceiptData } from "@/lib/receipt";
+import { useExtraState } from "@/lib/extra-products";
 import { formatPrice, telegramLink } from "@/lib/site";
 import { useSite } from "@/lib/site-data";
 import { Lines } from "./lines";
@@ -43,6 +44,7 @@ export function ReceiptView({ lang }: { lang: Locale }) {
   const cur = getDict(lang).currency;
   const [state, setState] = useState<{ r: ReceiptData | null; bad: boolean; list: ReceiptData[] } | null>(null);
   const { manager } = useSite();
+  useExtraState(); // названия товаров большого каталога приходят после загрузки страницы
 
   useEffect(() => {
     const read = () => {
@@ -133,6 +135,7 @@ export function ReceiptView({ lang }: { lang: Locale }) {
 export function ReceiptPaper({ r, lang, className = "" }: { r: ReceiptData; lang: Locale; className?: string }) {
   const RT = RECEIPT_T[lang];
   const cur = getDict(lang).currency;
+  useExtraState();
   const items = receiptItems(r);
   return (
     <div className={`receipt-paper relative mx-auto w-full max-w-[22rem] bg-[#f5f1ee] px-6 pb-8 pt-7 font-mono text-[0.82rem] leading-relaxed text-[#1c1613] shadow-[0_24px_40px_-22px_rgba(62,42,33,0.5),0_1px_4px_rgba(62,42,33,0.14)] ${className}`}>
