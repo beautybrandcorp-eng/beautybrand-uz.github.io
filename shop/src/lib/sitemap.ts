@@ -11,6 +11,7 @@ export function GET() {
     "/vitrina",
     "/accessories",
     "/faq",
+    "/privacy",
     ...usedCategories.map((c) => `/c/${c}`),
     ...products.map((p) => `/p/${p.slug}`),
   ];

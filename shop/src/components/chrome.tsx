@@ -9,6 +9,7 @@ import { SHOWCASE } from "./showcase-page";
 import { MORE_CATEGORIES } from "@/data/products";
 import { brandCounts, countOf, usedCategories } from "@/data/totals";
 import { SocialLinks } from "./social";
+import { PRIVACY } from "@/data/privacy";
 import { getDict, type Locale } from "@/lib/i18n";
 import { MARI, TELEGRAM, telegramLink } from "@/lib/site";
 import { Lines } from "./lines";
@@ -180,7 +181,12 @@ export function Footer({ lang }: { lang: Locale }) {
         </div>
       </div>
       <div className="border-t border-paper/10">
-        <p className="shell py-5 text-xs text-paper/50">© BeautyBrand Uz · beautybrand.uz</p>
+        <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 text-xs text-paper/60">
+          <p>© BeautyBrand Uz · beautybrand.uz</p>
+          <Link href={`/${lang}/privacy`} className="py-1 underline underline-offset-4 hover:text-paper">
+            {PRIVACY[lang].title}
+          </Link>
+        </div>
       </div>
     </footer>
   );

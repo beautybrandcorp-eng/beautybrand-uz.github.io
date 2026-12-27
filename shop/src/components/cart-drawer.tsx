@@ -13,6 +13,7 @@ import { useSite } from "@/lib/site-data";
 import { rest, supabaseEnabled } from "@/lib/supabase";
 import { productHref } from "@/lib/extra-products";
 import { Lines } from "./lines";
+import { PrivacyNote } from "./privacy-note";
 
 type Method = string; // id магазина или "delivery"
 
@@ -407,6 +408,7 @@ export function CartDrawer({ lang }: { lang: Locale }) {
                 <TelegramIcon />
                 {t.cart.send}
               </button>
+              <PrivacyNote lang={lang} kind="order" className="mt-2.5 text-center" />
             </div>
           </>
         )}

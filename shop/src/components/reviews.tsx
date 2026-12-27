@@ -10,6 +10,7 @@ import { fetchReviews, reviewsEnabled, submitReview, type Review } from "@/lib/r
 import { telegramLink } from "@/lib/site";
 import { useSite } from "@/lib/site-data";
 import { Lines } from "./lines";
+import { PrivacyNote } from "./privacy-note";
 
 const STAR = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8z";
 
@@ -173,6 +174,7 @@ function ReviewForm({ slug, productName, lang, onSent }: { slug: string; product
       <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={state === "sending"}>
         {state === "sending" ? t.sending : t.submit}
       </button>
+      <PrivacyNote lang={lang} kind="review" />
     </form>
   );
 }
